@@ -39,7 +39,9 @@ docker compose up --build     # http://localhost:8090
 
 `render.yaml` is a free-tier Blueprint: one Docker web service plus one free Render PostgreSQL database with pgvector.
 
-1. Fork or push this repository to GitHub.
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/OlehDatsyk/knowledgeflow-ai)
+
+1. Click the button above, or fork this repository to your GitHub account.
 2. In Render, choose **New → Blueprint**, select the repository, and click **Apply**.
 3. Wait for the deploy. Open `https://<service>.onrender.com/api/health/ready` and confirm `"status": "ok"`.
 
