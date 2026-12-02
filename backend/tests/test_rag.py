@@ -39,7 +39,7 @@ def _anthropic(captured: list[dict[str, Any]], reply: str) -> None:
 
 def _enable_generation(account: Account) -> None:
     assert (
-        account.put("/ai-settings/credentials/anthropic", json={"api_key": "fake-anthropic-test-key-123456"}).status_code
+        account.put("/ai-settings/credentials/anthropic", json={"api_key": "fake-key-anthropic"}).status_code
         == 200
     )
     assert (
@@ -79,7 +79,7 @@ def test_generated_answer_with_valid_and_invalid_citations(seeded: tuple[Account
     assert request["model"] == "claude-sonnet-5-5"
     assert request["system"] == SYSTEM_PROMPT
     assert "<excerpts>" in request["messages"][-1]["content"]
-    assert "fake-anthropic-test-key-123456" not in json.dumps(request)  # secrets are never put into prompts
+    assert "fake-key-anthropic" not in json.dumps(request)  # secrets are never put into prompts
     assert msg["prompt_tokens"] == 900
     # Follow-up question includes conversation history.
     _anthropic(captured, "Unused days carry over until 31 March [S1].")
