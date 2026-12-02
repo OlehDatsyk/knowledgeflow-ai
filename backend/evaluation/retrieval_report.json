@@ -1,0 +1,108 @@
+{
+  "questions": 28,
+  "negative_questions": 4,
+  "documents": 6,
+  "embedding": "local-hash-384",
+  "results": {
+    "vector_only": {
+      "recall@1": 0.857,
+      "recall@3": 0.893,
+      "recall@5": 0.893,
+      "precision@1": 0.893,
+      "precision@3": 0.369,
+      "precision@5": 0.236,
+      "mrr": 0.875,
+      "negative_rejection": 0.75,
+      "misses_beyond_top3": [
+        {
+          "question": "How often do I need to change my login secret?",
+          "rank": null
+        },
+        {
+          "question": "Does the firm contribute to retirement savings?",
+          "rank": null
+        },
+        {
+          "question": "Can I bring an animal to work?",
+          "rank": null
+        }
+      ]
+    },
+    "keyword_only": {
+      "recall@1": 0.857,
+      "recall@3": 0.857,
+      "recall@5": 0.857,
+      "precision@1": 0.857,
+      "precision@3": 0.286,
+      "precision@5": 0.171,
+      "mrr": 0.857,
+      "negative_rejection": 0.75,
+      "misses_beyond_top3": [
+        {
+          "question": "Can I bring my dog to the office?",
+          "rank": null
+        },
+        {
+          "question": "How often do I need to change my login secret?",
+          "rank": null
+        },
+        {
+          "question": "Does the firm contribute to retirement savings?",
+          "rank": null
+        },
+        {
+          "question": "Can I bring an animal to work?",
+          "rank": null
+        }
+      ]
+    },
+    "hybrid": {
+      "recall@1": 0.857,
+      "recall@3": 0.893,
+      "recall@5": 0.893,
+      "precision@1": 0.893,
+      "precision@3": 0.381,
+      "precision@5": 0.236,
+      "mrr": 0.875,
+      "negative_rejection": 0.75,
+      "misses_beyond_top3": [
+        {
+          "question": "How often do I need to change my login secret?",
+          "rank": null
+        },
+        {
+          "question": "Does the firm contribute to retirement savings?",
+          "rank": null
+        },
+        {
+          "question": "Can I bring an animal to work?",
+          "rank": null
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "recall@1": 0.857,
+      "recall@3": 0.893,
+      "recall@5": 0.893,
+      "precision@1": 0.893,
+      "precision@3": 0.381,
+      "precision@5": 0.236,
+      "mrr": 0.875,
+      "negative_rejection": 0.75,
+      "misses_beyond_top3": [
+        {
+          "question": "How often do I need to change my login secret?",
+          "rank": null
+        },
+        {
+          "question": "Does the firm contribute to retirement savings?",
+          "rank": null
+        },
+        {
+          "question": "Can I bring an animal to work?",
+          "rank": null
+        }
+      ]
+    }
+  }
+}

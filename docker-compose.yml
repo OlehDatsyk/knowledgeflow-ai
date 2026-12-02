@@ -1,0 +1,66 @@
+# Local / self-hosted stack: PostgreSQL + pgvector and the app (API + web UI on one port).
+#   docker compose up --build            -> http://localhost:8090
+#   docker compose --profile worker up   -> also runs a separate background worker
+# Secrets come from .env (copy .env.example; the Start App scripts generate one for you).
+name: knowledgeflow-ai
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: knowledgeflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-knowledgeflow}
+      POSTGRES_DB: knowledgeflow
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U knowledgeflow -d knowledgeflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg://knowledgeflow:${POSTGRES_PASSWORD:-knowledgeflow}@db:5432/knowledgeflow
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env (see .env.example)}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-}
+      FRONTEND_URL: http://localhost:${KF_PORT:-8090}
+      BACKEND_URL: http://localhost:${KF_PORT:-8090}
+      # Plain http on localhost: allow the refresh cookie without the Secure flag (all browsers).
+      COOKIE_SECURE: "false"
+      EMBEDDED_WORKER: ${EMBEDDED_WORKER:-true}
+      STORAGE_BACKEND: ${STORAGE_BACKEND:-database}
+    ports:
+      - "127.0.0.1:${KF_PORT:-8090}:8000"
+
+  worker:
+    profiles: ["worker"]
+    build: .
+    restart: unless-stopped
+    command: ["/app/start.sh", "worker"]
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: production
+      SKIP_MIGRATIONS: "true"
+      DATABASE_URL: postgresql+psycopg://knowledgeflow:${POSTGRES_PASSWORD:-knowledgeflow}@db:5432/knowledgeflow
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env (see .env.example)}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-}
+      STORAGE_BACKEND: ${STORAGE_BACKEND:-database}
+
+volumes:
+  pgdata:
