@@ -1,0 +1,64 @@
+# Render Blueprint - FREE tier ($0) with an EXTERNAL free PostgreSQL (no Render database).
+# Use this when your Render account already has its free database, or when you want data to last
+# longer than Render's 30-day free database. Works with any PostgreSQL that has pgvector, e.g.
+# Neon Free (0.5 GB, no expiry, no card) or Supabase Free.
+#
+# Render: New -> Blueprint -> this repo -> Blueprint Path: render-external-db.yaml -> paste DATABASE_URL -> Deploy.
+# The web service still sleeps after 15 minutes idle (first request then takes ~1 minute).
+services:
+  - type: web
+    name: knowledgeflow-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health/ready
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      # Paste your external database's connection string when Render asks (kept secret).
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: EMBEDDED_WORKER
+        value: "true"
+      - key: STORAGE_BACKEND
+        value: database
+      # Render's proxy is the only client of the container.
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      # Sized for a 0.5 GB free external database.
+      - key: MAX_UPLOAD_MB
+        value: "10"
+      - key: QUOTA_STORAGE_MB
+        value: "150"
+      - key: QUOTA_DOCUMENTS
+        value: "300"
+      - key: DB_POOL_SIZE
+        value: "3"
+      - key: DB_MAX_OVERFLOW
+        value: "2"
+      - key: REGISTRATION_ENABLED
+        value: "true"
+      # Optional, server-wide AI keys (leave empty to use per-workspace keys only).
+      - key: PLATFORM_AI_KEYS_ENABLED
+        value: "false"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      # Optional SMTP for password-reset emails.
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false

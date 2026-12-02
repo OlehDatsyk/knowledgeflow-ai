@@ -50,7 +50,7 @@ Free-tier caveats:
 - The service sleeps after 15 minutes idle, and the next request takes about a minute.
 - The free database **expires after 30 days** and is limited to 1 GB.
 
-Details, plus how to use a longer-lived free Neon or Supabase database instead, are in [INSTRUCTION.md](INSTRUCTION.md#deploy-to-render-free).
+If your Render account already has its one free database, or you want data to last longer, use `render-external-db.yaml` with a free Neon or Supabase database instead. Details are in [INSTRUCTION.md](INSTRUCTION.md#deploy-to-render-free).
 
 ## Costs
 

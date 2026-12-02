@@ -111,11 +111,16 @@ Steps:
 
 ### Keeping data longer than 30 days, still free
 
-Use an external PostgreSQL that supports pgvector, such as the free tiers of Neon or Supabase:
+Use an external PostgreSQL that supports pgvector, such as the free tiers of Neon or Supabase. This is also the way to go if your Render account already has its one free database: Render allows only one, and a second Blueprint database fails with "cannot have more than one active free tier database".
 
-1. Create the database and copy its connection string. Keep `sslmode=require` if it is in the URL.
-2. In `render.yaml`, delete the `databases:` block and replace the `DATABASE_URL` `fromDatabase` entry with `sync: false`. Alternatively, after deploy, set `DATABASE_URL` under the service's **Environment** tab.
-3. Redeploy. Migrations create the `vector` extension. On Supabase you may need to enable `vector` once under **Database → Extensions**.
+`render-external-db.yaml` is the same free web service without a Render database:
+
+1. Create the database and copy its connection string. On Neon (free plan, no card): create a project and copy the connection string from **Connect**. Keep `sslmode=require` if it is in the URL.
+2. In Render, choose **New → Blueprint**, select the repository, and set **Blueprint Path** to `render-external-db.yaml`.
+3. Paste the connection string into the `DATABASE_URL` field. Render stores it as a secret. Leave the other optional fields empty, then click **Deploy Blueprint**.
+4. Migrations create the `vector` extension on first start. On Supabase you may need to enable `vector` once under **Database → Extensions**.
+
+The Blueprint lowers the storage quota to 150 MB per workspace to fit Neon's 0.5 GB free storage.
 
 ### Upgrading later
 
